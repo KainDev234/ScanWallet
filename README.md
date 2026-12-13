@@ -1,4 +1,4 @@
-# Kartenwallet
+﻿# ScanWallet
 
 Schlichtes Android-Wallet für Kundenkarten – komplett offline.
 
