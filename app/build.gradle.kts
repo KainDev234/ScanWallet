@@ -1,8 +1,28 @@
+﻿/*
+ * ScanWallet – Kundenkarten-Wallet für Android
+ * Copyright (C) 2026 Kaindev234
+ *
+ * This program is free software: you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+ * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with this program.
+ * If not, see <https://www.gnu.org/licenses/>.
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+val licenseAssetsDir = layout.buildDirectory.dir("generated/licenseAssets").get().asFile
 
 android {
     namespace = "de.kartenwallet"
@@ -39,7 +59,16 @@ android {
     buildFeatures {
         compose = true
     }
+    sourceSets["main"].assets.srcDir(licenseAssetsDir)
 }
+
+// Lizenztext aus der LICENSE im Repo-Hauptordner in die App übernehmen (eine Quelle, keine Kopie im Repo)
+val copyLicense by tasks.registering(Copy::class) {
+    from(rootProject.file("LICENSE"))
+    into(licenseAssetsDir)
+    rename { "LICENSE.txt" }
+}
+tasks.named("preBuild") { dependsOn(copyLicense) }
 
 dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2024.12.01")

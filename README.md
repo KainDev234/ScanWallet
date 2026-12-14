@@ -40,7 +40,7 @@ ScanWallet ist freie Software: Copyright (C) 2026 Kaindev234.
 Du darfst das Programm unter den Bedingungen der **GNU General Public License Version 3**
 (oder einer späteren Version) nutzen, verändern, forken und weitergeben – privat wie gemeinnützig.
 Wer eine veränderte Version weitergibt, muss deren Quellcode ebenfalls unter der GPL offenlegen,
-damit die App und alle Ableitungen für jeden frei bleiben. Vollständiger Text: [LICENSE](LICENSE).
+damit die App und alle Ableitungen für jeden frei bleiben. Vollständiger Text: [LICENSE](LICENSE) – auch in der App unter *Einstellungen › Über ScanWallet*.
 
 Das Programm wird ohne jede Gewährleistung bereitgestellt.
 
